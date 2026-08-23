@@ -34,6 +34,16 @@ backend/media/
 docker/data/
 *.local
 
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+terraform.tfvars.json
+crash.log
+
+
 # Editor / OS
 .vscode/
 .idea/

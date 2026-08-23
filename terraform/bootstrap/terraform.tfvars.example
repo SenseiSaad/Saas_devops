@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars. NEVER commit it.
+# Bucket name includes the account id to avoid collisions with other projects.
+aws_region        = "us-east-1"
+state_bucket_name = "saas-task-platform-tfstate-729049749833"
+lock_table_name   = "saas-task-platform-tfstate-lock"

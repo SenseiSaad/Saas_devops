@@ -1,0 +1,34 @@
+# Copy to terraform.tfvars and adjust. NEVER commit terraform.tfvars.
+# Passwords are generated in Secrets Manager; do not put them here.
+
+aws_region   = "us-east-1"
+project_name = "saas-task-platform"
+environment  = "dev"
+
+# Networking
+enable_nat_gateway = true
+
+# ECS
+ecs_cpu      = 256
+ecs_memory   = 512
+desired_count = 1
+ecr_image_tag = "latest"
+
+# RDS (Single-AZ cheap by default; flip multi_az=true for HA)
+db_instance_class       = "db.t3.micro"
+allocated_storage        = 20
+multi_az                 = false
+backup_retention_period  = 7
+
+# Optional custom domain + certs + DNS
+# ACM + Route 53 already exist for this domain; supply their values:
+domain_name        = "project.saadops.site"
+hosted_zone_id     = "ZXXXXXXXXXXXXXXXXXXXX"   # <-- your Route 53 hosted zone ID
+acm_certificate_arn = "arn:aws:acm:us-east-1:729049749833:certificate/xxxx"  # <-- existing cert
+# The cert must include SANs: project.saadops.site, www.project.saadops.site, api.project.saadops.site
+
+# Alarm notifications
+sns_email = ""
+
+# CI/CD
+github_repo = "SenseiSaad/Saas_devops"
